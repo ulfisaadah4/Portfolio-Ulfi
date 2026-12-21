@@ -211,7 +211,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .lrow{margin-top:26px;padding-top:22px;border-top:2px dashed rgba(20,20,20,.25)}
 .lhead{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
 .lhead>div:first-child{flex:1 1 320px}
-.lhead .stat{min-width:120px;text-align:left}
+.lhead .stat{min-width:120px}
+.stat,.lhead .stat{text-align:center}
+.stats>div{text-align:center}.stats>div:first-child{padding-left:22px}.stat b{text-align:center}
 .scroller:empty{display:none}
 .blob img{object-fit:contain;object-position:center bottom;height:96%;width:auto;max-width:100%;margin-top:auto}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 22px}.thumbs img{width:92px;height:92px;object-fit:cover;border:2px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);background:#fff}
@@ -409,7 +411,6 @@ document.addEventListener('click',function(e){var b=e.target.closest('.sc-nav bu
     <a class="btn solid" href="mailto:ulfisaadah4@gmail.com">ulfisaadah4@gmail.com</a>
     <a class="btn" href="https://www.linkedin.com/in/ulfisaadah/" target="_blank" rel="noopener">LinkedIn</a>
     <a class="btn" href="https://www.instagram.com/ulfissaa/" target="_blank" rel="noopener">Instagram</a>
-    <a class="btn" href="https://drive.google.com/drive/folders/1HSw_V524fFAvXg6QRj4VjMw29rVeH695?usp=drive_link" target="_blank" rel="noopener" data-en="Certificates &amp; reports">Sertifikat &amp; laporan</a>
   </div></div>
 </div></section>
 </main>
