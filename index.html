@@ -213,11 +213,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .lhead>div:first-child{flex:1 1 320px}
 .lhead .stat{min-width:120px;text-align:left}
 .scroller:empty{display:none}
+.blob img{object-fit:contain;object-position:center bottom;height:96%;width:auto;max-width:100%;margin-top:auto}
+.award-photo{margin:0 0 18px;max-width:300px;border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;box-shadow:5px 5px 0 var(--ink)}
+.award-photo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 62%}
+.award-photo figcaption{padding:8px 12px;font-size:12.5px;font-weight:700}
+.subproj>.scroller{margin-top:18px}
 .blocks.one{grid-template-columns:1fr}
 .stat b{white-space:nowrap;font-size:clamp(26px,3.4vw,36px)}
 @media(max-width:760px){.stat b{white-space:normal}}
 .gp{flex:0 0 min(240px,70%);scroll-snap-align:start;margin:0;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:#fff;box-shadow:4px 4px 0 var(--ink)}
-.gp img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gp img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 68%}
 .gp figcaption{padding:8px 12px;font-size:12.5px;font-weight:700}
 </style>
 <script>
@@ -259,7 +264,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('.sc-nav bu
       </div>
     </div>
     <div class="portrait" aria-hidden="false">
-      <div class="blob"><img src="foto.jpg" alt="Ulfi Sa’adah" onerror="this.remove()"><span class="ini">US</span></div>
+      <div class="blob"><img src="img/foto.webp" alt="Ulfi Sa’adah" onerror="this.remove()"><span class="ini">US</span></div>
       <div class="sticker st-smile"><span>sustainability<b>☺</b>with purpose</span></div>
       <div class="sticker st-blue" data-en="Programs that last">Program yang bertahan lama</div>
     </div>
@@ -297,14 +302,16 @@ document.addEventListener('click',function(e){var b=e.target.closest('.sc-nav bu
 </div>
 <div class="stats-row"><div class="stat"><b>-80%</b><span data-en="weekly mortality">kematian mingguan</span></div><div class="stat"><b>130 → 25–28</b><span data-en="birds per week, from peak to now">ekor per minggu, puncak ke sekarang</span></div><div class="stat"><b>13</b><span data-en="group members facilitated">anggota kelompok didampingi</span></div><div class="stat"><b>3</b><span data-en="expert-led trainings">pelatihan bersama ahli</span></div></div>
 <div class="out"><p><b data-en="Sustainability">Keberlanjutan</b><span data-en="Facilitated group discussions on program continuity, incentives and the sustainability plan, and presented them to the Olahkarsa team and partner as the basis of the exit plan, so the group can run the business independently after the program ends.">Memfasilitasi diskusi kelompok tentang keberlanjutan program, insentif, dan rencana sustainability, lalu menyajikannya kepada tim Olahkarsa dan mitra sebagai dasar exit plan, agar kelompok dapat melanjutkan usaha secara mandiri setelah program berakhir.</span></p></div>
+<div class="scroller"><figure class="gp"><img src="img/empower-1.jpg" alt="Empower Academy by Bangun Bangsa, Chapter Kab. Malang" loading="lazy" onerror="this.parentNode.remove()"><figcaption data-en="Empower Academy by Bangun Bangsa, Chapter Kab. Malang">Empower Academy by Bangun Bangsa, Chapter Kab. Malang</figcaption></figure><figure class="gp"><img src="img/empower-2.jpg" alt="Quail coop visit with the Bangun Bangsa team" loading="lazy" onerror="this.parentNode.remove()"><figcaption data-en="Quail coop visit with the Bangun Bangsa team">Kunjungan kandang puyuh bersama tim Bangun Bangsa</figcaption></figure><figure class="gp"><img src="img/empower-3.jpg" alt="Empower Academy facilitation session" loading="lazy" onerror="this.parentNode.remove()"><figcaption data-en="Empower Academy facilitation session">Sesi fasilitasi Empower Academy</figcaption></figure></div>
 </section>
 <section class="subproj">
-<h4 class="spt">Empower with BRI in Anak Sapi Farm, Kab. Karangploso</h4>
-<p class="ctx" data-en="Facilitation of the Anak Sapi Farm dairy business through the BRI CSR program.">Pendampingan usaha peternakan sapi perah Anak Sapi Farm melalui program CSR BRI.</p>
+<h4 class="spt">Empower with BRI in Sumber Karanglo, Kab. Malang</h4>
+<p class="ctx" data-en="Facilitation of the Sumber Karanglo livestock group’s dairy business through the BRI CSR program.">Pendampingan usaha peternakan sapi perah Kelompok Ternak Sumber Karanglo melalui program CSR BRI.</p>
 <div class="blocks one">
 <div class="blk "><h4 class="mini" data-en="Action">Aksi</h4><ul class="bl"><li data-en="Delivered 4 trainings: product marketing and branding; legality assistance (NIRT, NKV, BPOM, Halal, NIB); yogurt and cheese making; and financial literacy.">Menyelenggarakan 4 pelatihan: marketing branding produk; pendampingan legalitas (NIRT, NKV, BPOM, Halal, NIB); pembuatan yogurt dan keju; serta literasi keuangan.</li><li data-en="Processed the subsidy of 5 tools and machines from BRI: cooling tank, homogenizer, pasteurizer, yogurt maker and stove.">Memproses subsidi 5 alat atau mesin dari BRI: cooling tank, homogenizer, pasteurisasi, yogurt maker, dan kompor.</li></ul></div>
 </div>
 <div class="stats-row three"><div class="stat"><b>4</b><span data-en="trainings">pelatihan</span></div><div class="stat"><b>5</b><span data-en="BRI-subsidized tools and machines">alat atau mesin bersubsidi BRI</span></div><div class="stat"><b>5</b><span data-en="types of legality supported">jenis legalitas didampingi</span></div></div>
+<div class="scroller"><figure class="gp"><img src="img/bri-1.jpg" alt="BRI Peduli Program, Klaster Unggulan Development 2026" loading="lazy" onerror="this.parentNode.remove()"><figcaption data-en="BRI Peduli Program, Klaster Unggulan Development 2026">Program BRI Peduli, Pengembangan Klaster Unggulan 2026</figcaption></figure><figure class="gp"><img src="img/bri-2.jpg" alt="BRI Peduli Business Empowerment, Klaster Unggulan Program" loading="lazy" onerror="this.parentNode.remove()"><figcaption data-en="BRI Peduli Business Empowerment, Klaster Unggulan Program">Program Pemberdayaan Usaha Klaster Unggulan, BRI Peduli</figcaption></figure><figure class="gp"><img src="img/bri-3.jpg" alt="Training and facilitation session with the livestock group" loading="lazy" onerror="this.parentNode.remove()"><figcaption data-en="Training and facilitation session with the livestock group">Pelatihan dan pendampingan kelompok ternak</figcaption></figure></div>
 </section>
 </article><article class="cs" id="case-aorta">
 <span class="k" data-en="AORTA COMMUNITY MALANG · JUL 2023 – PRESENT">AORTA COMMUNITY MALANG · JUL 2023 – SEKARANG</span><h3>AORTA Community Malang</h3><p class="tagline">Program Management · Organizational Development · Social Impact</p><p class="ctx" data-en="President and project manager, Astra Youth Health Solidarity Movement.">Presiden dan project manager, Astra Youth Health Solidarity Movement.</p>
@@ -347,7 +354,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('.sc-nav bu
   <p class="sub" data-en="Each item below is backed by a certificate. Team projects are marked as such.">Setiap butir di bawah didukung sertifikat. Karya tim ditandai sebagai karya tim.</p>
   <div class="cols">
     <div>
-      <h3 data-en="AWARDS AND ROLES">PENGHARGAAN DAN PERAN</h3>
+      <h3 data-en="AWARDS AND ROLES">PENGHARGAAN DAN PERAN</h3><figure class="award-photo"><img src="img/mawapres.jpg" alt="Ulfi Sa’adah with the Mawapres Library and Information Science 2023 sash and trophy" loading="lazy" onerror="this.parentNode.remove()"><figcaption data-en="Outstanding Student (Mawapres), Library and Information Science 2023">Mahasiswa Berprestasi (Mawapres) Ilmu Perpustakaan 2023</figcaption></figure>
       <ul class="list"><li data-en="Outstanding Student (Mawapres), Library and Information Science Study Program 2023">Mahasiswa Berprestasi (Mawapres) Program Studi Ilmu Perpustakaan 2023</li>
         <li data-en="Gold medal, IICYMS 2024 (team)<small>HAYA APP: AI mix-and-match platform with SMEs for sustainable halal fashion · Aug 2024</small>">Medali emas, IICYMS 2024 (tim)<small>HAYA APP: platform mix and match AI bersama UMKM untuk halal fashion berkelanjutan · Agu 2024</small></li>
         <li data-en="Silver medal, YISF 2024<small>EDICT: entrepreneurship education through a virtual reality game in Malang · Feb to Mar 2024</small>">Medali perak, YISF 2024<small>EDICT: edukasi kewirausahaan lewat game virtual reality di Kota Malang · Feb sampai Mar 2024</small></li>
