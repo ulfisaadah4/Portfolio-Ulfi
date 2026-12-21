@@ -172,12 +172,49 @@ section.contact{padding:0;border-top:2px solid var(--ink);background:var(--yello
 footer{background:var(--blue);color:#fff;padding:20px 0;font-weight:700;font-size:13px;letter-spacing:.04em}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
+<style>
+.tagline{font-weight:800;color:var(--blue);font-size:14px;letter-spacing:.02em;margin-top:6px}
+.cs .ctx{max-width:72ch}
+.blocks{display:grid;grid-template-columns:1fr 1.5fr;gap:24px;margin-top:22px;padding-top:20px;border-top:2px dashed rgba(20,20,20,.2)}
+@media(max-width:760px){.blocks{grid-template-columns:1fr}}
+.blk p,.bl li{font-size:15px}
+.bl{list-style:none;display:grid;gap:7px}
+.bl li{padding-left:20px;position:relative}
+.bl li::before{content:"✦";position:absolute;left:0;color:var(--coral);font-size:12px;top:3px}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.stats-row.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.stats-row,.stats-row.three{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--ink);color:#fff;border-radius:16px;padding:16px 16px 14px}
+.stat b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.05;color:var(--yellow);letter-spacing:.01em}
+.stat:nth-child(2) b{color:var(--sky)}.stat:nth-child(3) b{color:#FF8B73}
+.stat span{display:block;margin-top:6px;font-size:12.5px;line-height:1.4;color:#E9E7F0}
+.cs .out b{margin-bottom:4px}
+.sc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:34px}
+.sc-head .sub2{margin-top:0}
+.sc-nav{display:flex;gap:8px}
+.sc-nav button{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:18px;font-weight:800;cursor:pointer}
+.sc-nav button:hover{background:var(--yellow)}
+.scroller{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px 18px;margin-top:6px;scrollbar-width:thin}
+.pc{flex:0 0 min(270px,78%);scroll-snap-align:start;background:var(--cream);border:2px solid var(--ink);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:4px 4px 0 var(--ink)}
+.pc h4{font-size:17px;line-height:1.25;font-weight:800}
+.pc p{font-size:13.5px;color:var(--muted)}
+.pc dl{margin:auto 0 0;padding-top:10px;border-top:2px dashed rgba(20,20,20,.2);display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.5px}
+.pc dt{color:var(--muted)}.pc dd{margin:0;font-weight:700}
+.ph{border-radius:12px;overflow:hidden;border:2px solid var(--ink);aspect-ratio:4/3;background:var(--sky)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.trow{display:grid;grid-template-columns:110px 1fr 1.3fr;gap:8px 24px;padding:18px 0;border-bottom:2px dashed rgba(20,20,20,.2)}
+@media(max-width:760px){.trow{grid-template-columns:1fr}}
+.trow .bl li{font-size:14.5px}
+</style>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('.sc-nav button');if(!b)return;var s=document.getElementById(b.dataset.sc);if(s)s.scrollBy({left:(+b.dataset.dir)*290,behavior:'smooth'})});
+</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#top"><i>✱</i><span>Ulfi Sa’adah<small data-en="PROGRAM &amp; PROJECT MANAGER">PROGRAM &amp; PROJECT MANAGER</small></span></a>
   <nav>
-    <a href="#cases" data-en="Case studies">Studi kasus</a>
+    <a href="#cases">Project Portfolio</a>
     <a href="#experience" data-en="Experience">Pengalaman</a>
     <a href="#more" data-en="Recognition">Pengakuan</a>
     <a href="#contact" data-en="Contact">Kontak</a>
@@ -196,7 +233,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <span class="pill" data-en="PORTFOLIO · SUSTAINABILITY PROGRAMS">PORTOFOLIO · PROGRAM KEBERLANJUTAN</span><br>
       <span class="hello" data-en="Hello!">Halo!</span>
       <h1 data-en="I’m<br>Ulfi">Aku<br>Ulfi</h1>
-      <p class="hl" data-en="I lead empowerment and sustainability programs, from plan to results.">Aku memimpin program pemberdayaan dan keberlanjutan, dari rencana sampai hasil.</p>
+      <p class="hl" data-en="Creating meaningful change through purpose, impact, innovation, and action">Menciptakan perubahan bermakna melalui tujuan, dampak, inovasi, dan aksi</p>
       <p class="lead" data-en="Project manager for sustainability and community empowerment programs, with training and development expertise. I build teams, bring in partners, design training, and make sure results last.">Project manager program keberlanjutan dan pemberdayaan komunitas, dengan keahlian training and development. Aku membangun tim, menggandeng mitra, merancang pelatihan, dan memastikan hasilnya bertahan.</p>
       <div class="meta">
     <span data-en="Library &amp; Information Science, Universitas Brawijaya">Ilmu Perpustakaan &amp; Informasi, Universitas Brawijaya</span>
@@ -204,7 +241,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <span>Malang, Indonesia</span>
   </div>
       <div class="cta">
-        <a class="btn solid" href="#cases" data-en="See case studies">Lihat studi kasus</a>
+        <a class="btn solid" href="#cases" data-en="See Project Portfolio">Lihat Project Portfolio</a>
         <a class="btn" href="#contact" data-en="Get in touch">Hubungi aku</a>
       </div>
     </div>
@@ -234,92 +271,47 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></section>
 
 <section class="s" id="cases"><div class="heart" aria-hidden="true"><span><b>♥</b>GOOD WORK<br>GOOD IMPACT</span></div><div class="wrap">
-  <div class="sh"><h2 data-en="Case studies">Studi kasus</h2><span class="note-tag" data-en="stories I’m proud of">cerita yang kubanggakan</span></div>
-  <p class="sub" data-en="Four stories, each told as challenge, action and result. Figures are from my own records and program reports.">Empat cerita, masing-masing dalam bentuk tantangan, aksi, dan hasil. Angka berasal dari catatan dan laporan programku sendiri.</p>
-
-  <article class="cs">
-    <span class="k" data-en="SUSTAINABILITY · OLAHKARSA PROGRAM · AUG 2026 TO NOW">KEBERLANJUTAN · OLAHKARSA PROGRAM · AGU 2026 SAMPAI SEKARANG</span>
-    <h3 data-en="Cutting weekly quail deaths by about 80% with a village farming group">Menurunkan kematian mingguan puyuh sekitar 80% bersama kelompok tani desa</h3>
-    <p class="ctx" data-en="I support a quail farming group of 13 village men as Project Officer, without an animal husbandry background.">Sebagai Project Officer, aku mendampingi satu kelompok budidaya puyuh beranggotakan 13 bapak-bapak desa, tanpa latar belakang peternakan.</p>
-    <div class="rows">
-      <div class="row"><b class="lab" data-en="Technical">Teknis</b>
-        <div><span class="mini" data-en="Challenge">Tantangan</span><p data-en="Quail stress easily, so deaths rose, productivity fell and many birds fell ill.">Puyuh mudah stres, sehingga kematian naik, produktivitas turun, dan banyak yang sakit.</p></div>
-        <div><span class="mini" data-en="Action">Aksi</span><p data-en="Learned from a quail farmers’ community, then ran three trainings with experts matched to the problem: basic management; stress disease, snot and team cohesion; and a flock evaluation by a professor from UB’s Faculty of Animal Science. Also discussed feed additives to raise productivity.">Belajar dari komunitas peternak puyuh, lalu menghadirkan tiga pelatihan dengan ahli sesuai masalah: manajemen dasar; penyakit stres, snot, dan kekompakan SDM; serta evaluasi oleh guru besar Fakultas Peternakan UB. Juga membahas feed additive untuk produktivitas.</p></div></div>
-      <div class="row"><b class="lab" data-en="People">Orang</b>
-        <div><span class="mini" data-en="Challenge">Tantangan</span><p data-en="Members’ commitment was fading.">Komitmen anggota mulai menurun.</p></div>
-        <div><span class="mini" data-en="Action">Aksi</span><p data-en="A firm duty roster with weekly and monthly recaps, plus polite one-on-one reminders.">Jadwal piket yang tegas dengan rekap mingguan dan bulanan, serta teguran personal yang sopan.</p></div></div>
-      <div class="row"><b class="lab" data-en="Data">Data</b>
-        <div><span class="mini" data-en="Challenge">Tantangan</span><p data-en="Members were not used to digital records, so notes stayed on paper.">Anggota belum terbiasa mendigitalkan data, jadi pencatatan tetap di kertas.</p></div>
-        <div><span class="mini" data-en="Action">Aksi</span><p data-en="Each week I collected the sheets, digitized and summarized them, and drew conclusions for the weekly progress (WIP) review with the partner.">Tiap minggu aku mengambil lembar catatan, mendigitalkan, meringkas, dan menyimpulkannya untuk pembahasan progres (WIP) dengan mitra.</p></div></div>
-    </div>
-    <div class="out">
-      <p><b data-en="Result">Hasil</b><span data-en="Weekly mortality fell from a peak of 130 to 25–28, and the birds fell ill less often.">Kematian mingguan turun dari puncak 130 menjadi 25–28, dan puyuh lebih jarang sakit.</span></p>
-      <p><b data-en="Sustainability">Keberlanjutan</b><span data-en="Facilitated group discussions on program continuity, incentives and the sustainability plan, then presented them to the Olahkarsa team and partner as the basis of the exit plan.">Memfasilitasi diskusi kelompok tentang keberlanjutan program, insentif, dan rencana sustainability, lalu menyampaikannya ke tim Olahkarsa dan mitra sebagai dasar exit plan.</span></p>
-    </div>
-  </article>
-
-  <article class="cs">
-    <span class="k" data-en="LEADERSHIP · AORTA MALANG · JUL 2023 TO NOW">KEPEMIMPINAN · AORTA MALANG · JUL 2023 SAMPAI SEKARANG</span>
-    <h3 data-en="Leading a non-profit youth community through KPI culture and sponsor funding">Memimpin komunitas pemuda nirlaba lewat budaya KPI dan pendanaan sponsor</h3>
-    <p class="ctx" data-en="President of AORTA Malang, Astra Youth Health Solidarity Movement: about 10 projects and 700+ participants in two years.">Presiden AORTA Malang, Astra Youth Health Solidarity Movement: sekitar 10 project dan 700+ peserta dalam dua tahun.</p>
-    <div class="rows">
-      <div class="row"><b class="lab" data-en="Team">Tim</b>
-        <div><span class="mini" data-en="Challenge">Tantangan</span><p data-en="A community with unclear values makes members lose energy.">Komunitas dengan nilai yang kurang jelas membuat anggota mudah kehilangan semangat.</p></div>
-        <div><span class="mini" data-en="Action">Aksi</span><p data-en="Built a professional culture on project KPIs: certificates matching each position and job description, tracked KPI points (attendance and activity, teamwork, initiative, innovation, responsibility), clear permission communication, and respect for deadlines and ownership.">Membangun budaya profesional berbasis KPI project: sertifikat sesuai posisi dan job desk, pemantauan poin KPI (kehadiran dan keaktifan, kerja tim, inisiatif, inovasi, tanggung jawab), komunikasi perizinan yang jelas, serta penghargaan atas deadline dan tanggung jawab.</p></div></div>
-      <div class="row"><b class="lab" data-en="Funding">Dana</b>
-        <div><span class="mini" data-en="Challenge">Tantangan</span><p data-en="As a non-profit, AORTA takes no profit from projects and the annual budget is limited.">Sebagai komunitas nirlaba, AORTA tidak mengambil keuntungan dari project dan jatah dana tahunan terbatas.</p></div>
-        <div><span class="mini" data-en="Action">Aksi</span><p data-en="Secured sponsors and collaboration partners. Around 5 projects ran on sponsor and collaboration funds, and 5 on dedicated project funds from ASTRA.">Mengupayakan sponsor dan mitra kolaborasi. Sekitar 5 project berjalan dengan dana sponsor dan kolaborasi, dan 5 lainnya dengan dana khusus project dari ASTRA.</p></div></div>
-    </div>
-    <div class="out">
-      <p><b data-en="Result">Hasil</b><span data-en="In the first period of the KPI scheme, member inactivity was only 10–20%. Partnerships grew to 50+ communities and youth organizations within one year.">Pada periode pertama skema KPI, ketidakaktifan anggota hanya 10–20%. Kemitraan tumbuh menjadi 50+ komunitas dan organisasi pemuda dalam satu tahun.</span></p>
-    </div>
-    <p class="sub2" data-en="PROGRAMS I LED AS PROJECT MANAGER">PROGRAM YANG KUPIMPIN SEBAGAI PROJECT MANAGER</p>
-    <div class="mini-cases">
-      <div class="mc"><span class="k" data-en="HEALTH EDUCATION">EDUKASI KESEHATAN</span><h4>HEART</h4>
-        <p data-en="School-based health education, run three times. The first, on reproductive health awareness and rights, was on 9 November 2024 at SMAISGA, with the SIC program.">Edukasi kesehatan di sekolah, terlaksana tiga kali. Sesi pertama tentang kesehatan reproduksi dan hak, 9 November 2024 di SMAISGA bersama Program SIC.</p>
-        <dl><dt data-en="Role">Peran</dt><dd data-en="Chairperson">Ketua Panitia</dd></dl></div>
-      <div class="mc"><span class="k" data-en="SOCIAL PROGRAM">PROGRAM SOSIAL</span><h4>AORTA Share Happiness</h4>
-        <p data-en="Annual Ramadan program, two editions. The 10 March 2025 edition at Panti Asuhan Aisyiyah paired giving with clean and healthy living education.">Program Ramadan tahunan, dua edisi. Edisi 10 Maret 2025 di Panti Asuhan Aisyiyah memadukan berbagi dengan edukasi hidup bersih dan sehat.</p>
-        <dl><dt data-en="Role">Peran</dt><dd data-en="Event Chair, 2025">Ketua Pelaksana, 2025</dd></dl></div>
-      <div class="mc"><span class="k" data-en="COLLABORATION">KOLABORASI</span><h4>Ruang Pulih</h4>
-        <p data-en="A two-part wellbeing program with Pemimpin Indonesia Chapter Malang and Humanity, continued into Focus on Finding Purpose with FYI Psychology. Also PEKA, a cloth pad workshop with Tenggara Community and BIYUNG.">Program kesejahteraan dua seri bersama Pemimpin Indonesia Chapter Malang dan Humanity, lanjut ke Focus on Finding Purpose bersama FYI Psychology. Juga PEKA, workshop pembalut kain bersama Tenggara Community dan BIYUNG.</p>
-        <dl><dt data-en="Role">Peran</dt><dd data-en="Project manager">Project manager</dd></dl></div>
-    </div>
-  </article>
-
-  <article class="cs">
-    <span class="k" data-en="PEOPLE · PT MANDIRI EDUKASI INDONESIA · STUDENT INTERNSHIP">PEOPLE · PT MANDIRI EDUKASI INDONESIA · MAGANG MAHASISWA</span>
-    <h3 data-en="Mastering every HR role within a month after the core team left">Menguasai semua peran HR dalam sebulan setelah tim inti mundur</h3>
-    <p class="ctx" data-en="Six months, two three-month projects. I joined as an employee engagement staff member and ended up as Head of HR.">Enam bulan, dua project masing-masing tiga bulan. Aku masuk sebagai staf employee engagement dan menjadi Head of HR.</p>
-    <div class="rows">
-      <div class="row"><b class="lab" data-en="Period 1">Periode 1</b>
-        <div><span class="mini" data-en="Challenge">Tantangan</span><p data-en="In the first month the head of HR and one teammate resigned.">Di bulan pertama, kepala HR dan satu rekan mengundurkan diri.</p></div>
-        <div><span class="mini" data-en="Action">Aksi</span><p data-en="Learned HR from YouTube, books and online sources, then held employee engagement, assessments, payroll, department visits, problem solving, monitoring, and manager and supervisor meetings.">Belajar HR dari YouTube, buku, dan sumber daring, lalu memegang employee engagement, assessment, payroll, kunjungan departemen, penyelesaian masalah, monitoring, serta rapat manajer dan supervisor.</p></div></div>
-      <div class="row"><b class="lab" data-en="Period 2">Periode 2</b>
-        <div><span class="mini" data-en="Challenge">Tantangan</span><p data-en="More team members left, and roles had to be refilled.">Anggota lain mundur, dan peran harus diisi kembali.</p></div>
-        <div><span class="mini" data-en="Action">Aksi</span><p data-en="Set up the recruitment process myself: pamphlets, CV screening, interviews, initial training and evaluation.">Menyiapkan proses rekrutmen sendiri: pamflet, review CV, wawancara, pelatihan awal, dan evaluasi.</p></div></div>
-    </div>
-    <div class="out">
-      <p><b data-en="Result">Hasil</b><span data-en="Every HR task was completed on deadline, even with one person per role. Named Best Head of Human Resource Department, Project 1.">Semua tugas HR selesai sesuai deadline, meski tiap peran dipegang satu orang. Dinobatkan Best Head of Human Resource Department, Project 1.</span></p>
-    </div>
-  </article>
-
-  <article class="cs">
-    <span class="k" data-en="TRAINING DEVELOPMENT · AORTA × LENTARA">TRAINING DEVELOPMENT · AORTA × LENTARA</span>
-    <h3 data-en="Designing training development from AORTA to a collaboration with Lentara">Merancang training development dari AORTA sampai kolaborasi dengan Lentara</h3>
-    <p class="ctx" data-en="Training development is the thread through my work: I started it at AORTA, then carried it into a partnership with Lentara Management.">Training development adalah benang merah kerjaku: aku memulainya di AORTA, lalu membawanya ke kemitraan dengan Lentara Management.</p>
-    <div class="rows">
-      <div class="row"><b class="lab" data-en="At AORTA">Di AORTA</b>
-        <div><span class="mini" data-en="Context">Latar</span><p data-en="An essay-writing training, triggered by an essay competition from the national AORTA.">Pelatihan menulis esai, dipicu kompetisi esai dari AORTA pusat.</p></div>
-        <div><span class="mini" data-en="Action">Aksi</span><p data-en="Brought in true experts as mentors: outstanding students (mawapres) who also won many scientific writing competitions. The second training doubled as onboarding: building achievement, readiness and a global future mindset.">Menghadirkan mentor yang benar-benar ahli: mahasiswa berprestasi (mawapres) sekaligus pemenang banyak lomba karya ilmiah. Pelatihan kedua sekaligus onboarding: building achievement, readiness, dan mindset global untuk masa depan.</p></div></div>
-      <div class="row"><b class="lab" data-en="With Lentara">Bersama Lentara</b>
-        <div><span class="mini" data-en="Context">Latar</span><p data-en="Both organizations care about developing their members.">Kedua organisasi sama-sama peduli pada pengembangan anggota.</p></div>
-        <div><span class="mini" data-en="Action">Aksi</span><p data-en="Bridged Lentara and AORTA. Online sessions covered career improvement, interviews and LinkedIn creation. The offline session was a Leadership Bootcamp.">Menjadi jembatan antara Lentara dan AORTA. Sesi daring membahas peningkatan karier, wawancara, dan pembuatan LinkedIn. Sesi luring berupa Leadership Bootcamp.</p></div></div>
-    </div>
-    <div class="out">
-      <p><b data-en="Output">Output</b><span data-en="The full series was delivered: two trainings at AORTA, plus the online sessions and Leadership Bootcamp with Lentara.">Seluruh rangkaian terlaksana: dua pelatihan di AORTA, serta sesi daring dan Leadership Bootcamp bersama Lentara.</span></p>
-    </div>
-  </article>
+  <div class="sh"><h2>Project Portfolio</h2><span class="note-tag" data-en="stories I’m proud of">cerita yang kubanggakan</span></div>
+  <p class="sub" data-en="Five projects, each described by its technical challenge, my action, results and sustainability. Figures come from my own records and program reports.">Lima project, masing-masing dijelaskan lewat tantangan teknis, aksi, hasil, dan keberlanjutan. Angka berasal dari catatan dan laporan programku sendiri.</p>
+  <article class="cs" id="case-olahkarsa">
+<span class="k" data-en="OLAHKARSA GROUP · AUG 2026 – PRESENT">OLAHKARSA GROUP · AGU 2026 – SEKARANG</span><h3>Project Officer (Facilitator) at Olahkarsa Group</h3><p class="tagline">Empowerment Society Project · Building Sustainable Livelihoods</p><p class="ctx" data-en="Facilitation of a 13-member quail farming group through the BRI CSR program and Empower Academy by Bangun Bangsa.">Pendampingan kelompok budidaya puyuh beranggotakan 13 orang, melalui program CSR BRI dan Empower Academy oleh Bangun Bangsa.</p>
+<div class="blocks">
+<div class="blk "><h4 class="mini" data-en="Technical challenge">Tantangan teknis</h4><p data-en="High quail mortality, declining productivity and stress-related disease, with a facilitator outside the animal husbandry field.">Kematian puyuh tinggi, produktivitas menurun, dan penyakit akibat stres, dengan fasilitator tanpa latar belakang peternakan.</p></div>
+<div class="blk "><h4 class="mini" data-en="Action">Aksi</h4><ul class="bl"><li data-en="Benchmarked farming practices with a quail farmers’ community.">Benchmark praktik budidaya bersama komunitas peternak puyuh.</li><li data-en="Three expert-led trainings: basic management; stress disease, snot and team cohesion; flock evaluation by a professor of UB’s Faculty of Animal Science.">Tiga pelatihan bersama ahli: manajemen dasar; penyakit stres, snot, dan kekompakan SDM; evaluasi oleh guru besar Fakultas Peternakan UB.</li><li data-en="Feed additive discussion to raise productivity.">Diskusi feed additive untuk produktivitas.</li><li data-en="Duty roster with weekly and monthly recaps.">Jadwal piket dengan rekap mingguan dan bulanan.</li><li data-en="Weekly digitization of paper records as input for progress (WIP) meetings with the partner.">Digitalisasi catatan kertas setiap minggu sebagai bahan pembahasan progres (WIP) dengan mitra.</li></ul></div>
+</div>
+<div class="stats-row"><div class="stat"><b>-80%</b><span data-en="weekly mortality">kematian mingguan</span></div><div class="stat"><b>130 → 25–28</b><span data-en="birds per week, from peak to now">ekor per minggu, puncak ke sekarang</span></div><div class="stat"><b>13</b><span data-en="group members facilitated">anggota kelompok didampingi</span></div><div class="stat"><b>3</b><span data-en="expert-led trainings">pelatihan bersama ahli</span></div></div>
+<div class="out"><p><b data-en="Sustainability">Keberlanjutan</b><span data-en="Facilitated group discussions on program continuity, incentives and the sustainability plan, and presented them to the Olahkarsa team and partner as the basis of the exit plan, so the group can run the business independently after the program ends.">Memfasilitasi diskusi kelompok tentang keberlanjutan program, insentif, dan rencana sustainability, lalu menyajikannya kepada tim Olahkarsa dan mitra sebagai dasar exit plan, agar kelompok dapat melanjutkan usaha secara mandiri setelah program berakhir.</span></p></div>
+</article><article class="cs" id="case-aorta">
+<span class="k" data-en="AORTA COMMUNITY MALANG · JUL 2023 – PRESENT">AORTA COMMUNITY MALANG · JUL 2023 – SEKARANG</span><h3>AORTA Community Malang</h3><p class="tagline">Program Management · Organizational Development · Social Impact</p><p class="ctx" data-en="President and project manager, Astra Youth Health Solidarity Movement.">Presiden dan project manager, Astra Youth Health Solidarity Movement.</p>
+<div class="blocks">
+<div class="blk "><h4 class="mini" data-en="Technical challenge">Tantangan teknis</h4><p data-en="A limited annual budget under a non-profit model with no project profit, and the need to keep the team active across more than 10 projects.">Dana tahunan terbatas pada model nirlaba tanpa keuntungan project, serta kebutuhan menjaga keaktifan tim di lebih dari 10 project.</p></div>
+<div class="blk "><h4 class="mini" data-en="Action">Aksi</h4><ul class="bl"><li data-en="Secured sponsors and collaboration partners.">Menggalang sponsor dan mitra kolaborasi.</li><li data-en="Built a project KPI system: certificates matched to each position and job description, KPI points (attendance and activity, teamwork, initiative, innovation, responsibility) and clear permission communication.">Membangun sistem KPI project: sertifikat sesuai posisi dan job desk, poin KPI (kehadiran dan keaktifan, kerja tim, inisiatif, inovasi, tanggung jawab), dan komunikasi perizinan yang jelas.</li><li data-en="Built and managed 4 official digital channels: WhatsApp Community, Instagram, TikTok and email.">Membangun dan mengelola 4 kanal digital resmi: WhatsApp Community, Instagram, TikTok, dan email.</li><li data-en="Built the official website with developers: articles, health campaigns and program documentation.">Membangun website resmi bersama developer: artikel, kampanye kesehatan, dan dokumentasi program.</li><li data-en="Designed a training development program for members.">Merancang program training development untuk anggota.</li></ul></div>
+</div>
+<div class="stats-row"><div class="stat"><b>10</b><span data-en="projects led">project dipimpin</span></div><div class="stat"><b>700+</b><span data-en="participants in 2 years">peserta dalam 2 tahun</span></div><div class="stat"><b>50+</b><span data-en="partner communities and organizations">komunitas dan organisasi mitra</span></div><div class="stat"><b>10–20%</b><span data-en="member inactivity in the first KPI period">ketidakaktifan anggota pada periode pertama KPI</span></div></div>
+<div class="out"><p><b data-en="Funding">Pendanaan</b><span data-en="About 5 projects ran on sponsor and collaboration funds, and 5 on dedicated project funds from ASTRA.">Sekitar 5 project berjalan dengan dana sponsor dan kolaborasi, dan 5 project dengan dana khusus dari ASTRA.</span></p>
+<p><b data-en="Sustainability">Keberlanjutan</b><span data-en="Diversified funding (sponsors, collaborations, ASTRA funds), a network of 50+ partners, and program documentation on the official website and digital channels support continuity from year to year.">Pendanaan yang beragam (sponsor, kolaborasi, dana ASTRA), jaringan 50+ mitra, serta dokumentasi program di website dan kanal digital resmi mendukung kesinambungan program dari tahun ke tahun.</span></p></div>
+<div class="sc-head"><p class="sub2" data-en="ALL AORTA PROGRAMS">SEMUA PROGRAM AORTA</p><div class="sc-nav"><button type="button" data-sc="sc-aorta" data-dir="-1" aria-label="Prev">←</button><button type="button" data-sc="sc-aorta" data-dir="1" aria-label="Next">→</button></div></div><div class="scroller" id="sc-aorta" tabindex="0"><article class="pc"><div class="ph"><img src="img/aorta-heart-2024.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></div><span class="k">2024</span><h4>HEART</h4><p data-en="School-based health education. The first session, on reproductive health and rights, was on 9 November 2024 at SMAISGA with the SIC program.">Edukasi kesehatan di sekolah. Sesi pertama tentang kesehatan reproduksi dan hak, 9 November 2024 di SMAISGA bersama Program SIC.</p><dl><dt data-en="Role">Peran</dt><dd data-en="Chairperson">Ketua Panitia</dd></dl></article><article class="pc"><div class="ph"><img src="img/aorta-share-2025.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></div><span class="k">2025</span><h4>AORTA Share Happiness</h4><p data-en="Annual Ramadan program. The 10 March 2025 edition at Panti Asuhan Aisyiyah paired giving with clean and healthy living education.">Program Ramadan tahunan. Edisi 10 Maret 2025 di Panti Asuhan Aisyiyah memadukan berbagi dengan edukasi hidup bersih dan sehat.</p><dl><dt data-en="Role">Peran</dt><dd data-en="Event Chair">Ketua Pelaksana</dd></dl></article><article class="pc"><div class="ph"><img src="img/aorta-peka-2025.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></div><span class="k">2025</span><h4>PEKA</h4><p data-en="Cloth pad workshop with Tenggara Community and BIYUNG.">Workshop pembalut kain bersama Tenggara Community dan BIYUNG.</p></article><article class="pc"><div class="ph"><img src="img/aorta-gerak-gores-ceria-2025.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></div><span class="k">2025</span><h4>Gerak Gores Ceria</h4><p data-en="Children’s Day program introducing proper handwashing after competitions and before meals.">Program Hari Anak: pengenalan cara mencuci tangan yang baik setelah lomba dan sebelum makan.</p></article><article class="pc"><div class="ph"><img src="img/aorta-ruang-pulih-1-2025.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></div><span class="k">2025</span><h4>Ruang Pulih Pt. 1</h4><p data-en="Wellbeing program with Pemimpin Indonesia Chapter Malang and Humanity.">Program kesejahteraan bersama Pemimpin Indonesia Chapter Malang dan Humanity.</p></article><article class="pc"><div class="ph"><img src="img/aorta-ruang-pulih-2-2025.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></div><span class="k">2025</span><h4>Ruang Pulih Pt. 2</h4><p data-en="Continuation of Ruang Pulih, followed by Focus on Finding Purpose with FYI Psychology.">Lanjutan Ruang Pulih, dilanjutkan ke Focus on Finding Purpose bersama FYI Psychology.</p></article><article class="pc"><div class="ph"><img src="img/aorta-podcast-2025.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></div><span class="k">2025</span><h4>AORTA Podcast</h4><p data-en="Mental health podcast on love and loneliness.">Podcast kesehatan mental bertema cinta dan kesepian (love and loneliness).</p></article><article class="pc"><div class="ph"><img src="img/aorta-heart-2026.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></div><span class="k">2026</span><h4>HEART</h4><p data-en="Health, Awareness, and Education by AORTA Malang, 2026 edition.">Health, Awareness, and Education by AORTA Malang, edisi 2026.</p></article><article class="pc"><div class="ph"><img src="img/aorta-share-2026.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></div><span class="k">2026</span><h4>AORTA Share Happiness</h4><p data-en="Annual Ramadan program, 2026 edition.">Program Ramadan tahunan, edisi 2026.</p></article></div>
+</article><article class="cs" id="case-mandiri">
+<span class="k" data-en="PT MANDIRI EDUKASI INDONESIA · DEC 2024 – JUN 2025">PT MANDIRI EDUKASI INDONESIA · DES 2024 – JUN 2025</span><h3>Head of HR, PT Mandiri Edukasi Indonesia</h3><p class="tagline">Human Resources · Employee Engagement · Performance Management · Training Development</p><p class="ctx" data-en="Two three-month projects; joined as an employee engagement staff member and became Head of HR.">Dua project masing-masing tiga bulan; masuk sebagai staf employee engagement dan menjadi Head of HR.</p>
+<div class="blocks">
+<div class="blk "><h4 class="mini" data-en="Technical challenge">Tantangan teknis</h4><p data-en="The Head of HR and one team member resigned in the first month, and further resignations required refilling roles in the second project.">Kepala HR dan satu anggota tim mengundurkan diri pada bulan pertama, dan pengunduran diri berikutnya membutuhkan pengisian ulang peran pada project kedua.</p></div>
+<div class="blk "><h4 class="mini" data-en="Action">Aksi</h4><ul class="bl"><li data-en="Took over three HR roles within one project and self-studied HR practice.">Mengambil alih tiga peran HR dalam satu project dan mempelajari praktik HR secara mandiri.</li><li data-en="Ran employee engagement, assessment, payroll, department visits, monitoring, problem solving, and manager and supervisor meetings.">Menjalankan employee engagement, assessment, payroll, kunjungan departemen, monitoring, penyelesaian masalah, serta rapat manajer dan supervisor.</li><li data-en="Built the recruitment process: pamphlets, CV screening, interviews, initial training and evaluation.">Membangun proses rekrutmen: pamflet, review CV, wawancara, pelatihan awal, dan evaluasi.</li></ul></div>
+</div>
+<div class="stats-row"><div class="stat"><b>100%</b><span data-en="HR tasks completed on deadline">tugas HR selesai sesuai deadline</span></div><div class="stat"><b>3</b><span data-en="HR roles held in one project">peran HR dipegang dalam satu project</span></div><div class="stat"><b>2</b><span data-en="projects, 6 months in total">project, total 6 bulan</span></div><div class="stat"><b>1</b><span data-en="Best Head of HR Department, Project 1">Best Head of HR Department, Project 1</span></div></div>
+<div class="out"><p><b data-en="Sustainability">Keberlanjutan</b><span data-en="A complete recruitment flow (pamphlet, CV screening, interview, initial training, evaluation) lets HR roles be refilled consistently when members change.">Alur rekrutmen yang utuh (pamflet, review CV, wawancara, pelatihan awal, evaluasi) membuat peran HR dapat diisi kembali secara konsisten ketika terjadi pergantian anggota.</span></p></div>
+<div class="sc-head"><p class="sub2" data-en="HR PROGRAMS RUN">PROGRAM HR YANG DIJALANKAN</p><div class="sc-nav"><button type="button" data-sc="sc-hr" data-dir="-1" aria-label="Prev">←</button><button type="button" data-sc="sc-hr" data-dir="1" aria-label="Next">→</button></div></div><div class="scroller" id="sc-hr" tabindex="0"><article class="pc"><div class="ph"><img src="img/mandiri-1.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></div><span class="k" data-en="HR PROGRAM">PROGRAM HR</span><h4 data-en="Training development">Training development</h4></article><article class="pc"><div class="ph"><img src="img/mandiri-2.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></div><span class="k" data-en="HR PROGRAM">PROGRAM HR</span><h4 data-en="Assessment">Assessment</h4></article><article class="pc"><div class="ph"><img src="img/mandiri-3.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></div><span class="k" data-en="HR PROGRAM">PROGRAM HR</span><h4 data-en="Employee engagement and gathering">Employee engagement dan gathering</h4></article><article class="pc"><div class="ph"><img src="img/mandiri-4.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></div><span class="k" data-en="HR PROGRAM">PROGRAM HR</span><h4 data-en="Payroll">Payroll</h4></article><article class="pc"><div class="ph"><img src="img/mandiri-5.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></div><span class="k" data-en="HR PROGRAM">PROGRAM HR</span><h4 data-en="Recruitment">Rekrutmen</h4></article><article class="pc"><div class="ph"><img src="img/mandiri-6.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></div><span class="k" data-en="HR PROGRAM">PROGRAM HR</span><h4 data-en="Manager and supervisor meetings">Rapat manajer dan supervisor</h4></article><article class="pc"><div class="ph"><img src="img/mandiri-7.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></div><span class="k" data-en="HR PROGRAM">PROGRAM HR</span><h4 data-en="Department visits">Kunjungan departemen</h4></article><article class="pc"><div class="ph"><img src="img/mandiri-8.jpg" alt="" loading="lazy" onerror="this.parentNode.remove()"></div><span class="k" data-en="HR PROGRAM">PROGRAM HR</span><h4 data-en="Employee awards">Penghargaan karyawan</h4></article></div>
+</article><article class="cs" id="case-training">
+<span class="k" data-en="TRAINING DEVELOPMENT · AORTA AND LENTARA">TRAINING DEVELOPMENT · AORTA DAN LENTARA</span><h3>Training Development</h3><p class="tagline">AORTA Community Malang · PT Strategic Management Lentara</p>
+<div class="rows">
+<div class="trow"><b class="lab" data-en="AORTA">AORTA</b><div><span class="mini" data-en="Need">Kebutuhan</span><p data-en="Members needed readiness for the national AORTA essay competition, structured onboarding, and career and digital skills.">Anggota perlu kesiapan mengikuti kompetisi esai AORTA pusat, onboarding yang terarah, serta bekal karier dan keterampilan digital.</p></div><div><span class="mini" data-en="Action: training names">Aksi: nama pelatihan</span><ul class="bl"><li data-en="Essay Writing Training (mentors: outstanding students and scientific writing competition winners)">Essay Writing Training (mentor: mahasiswa berprestasi dan pemenang lomba karya ilmiah)</li><li data-en="Onboarding: Building Achievement, Readiness, and Global Mindset">Onboarding: Building Achievement, Readiness, and Global Mindset</li><li data-en="Mapping Careers">Mapping Careers</li><li data-en="Using AI to Build a Website">Using AI to Build a Website</li><li data-en="CV and LinkedIn Creation">CV and LinkedIn Creation</li></ul></div></div>
+<div class="trow"><b class="lab" data-en="Lentara">Lentara</b><div><span class="mini" data-en="Need">Kebutuhan</span><p data-en="Both organizations focus on member development, with needs in career improvement, interview readiness and leadership.">Kedua organisasi berfokus pada pengembangan anggota, dengan kebutuhan peningkatan karier, kesiapan wawancara, dan kepemimpinan.</p></div><div><span class="mini" data-en="Action: training names">Aksi: nama pelatihan</span><ul class="bl"><li data-en="Career Improvement, Interview and LinkedIn Creation (online)">Career Improvement, Interview and LinkedIn Creation (daring)</li><li data-en="Leadership Bootcamp (offline)">Leadership Bootcamp (luring)</li></ul></div></div>
+</div>
+</article><article class="cs" id="case-literacy">
+<span class="k" data-en="BULUNGAN CITY LIBRARY · NORTH KALIMANTAN · JAN – MAY 2026">BULUNGAN CITY LIBRARY · KALIMANTAN UTARA · JAN – MEI 2026</span><h3>Literacy Program Facilitator</h3><p class="tagline">Education · Literacy Action · Community Engagement</p>
+<p class="ctx" data-en="Contribute to education and literacy initiatives by supporting program implementation, facilitating interactive learning activities, and supporting community engagement at the Bulungan City Library, North Kalimantan.">Berkontribusi pada inisiatif pendidikan dan literasi dengan mendukung pelaksanaan program, memfasilitasi kegiatan belajar interaktif, dan mendukung keterlibatan komunitas di Perpustakaan Kota Bulungan, Kalimantan Utara.</p>
+<p class="sub2" data-en="TOTAL">TOTAL</p>
+<div class="stats-row three"><div class="stat"><b>10</b><span data-en="school visits moderated (early childhood, kindergarten, elementary, junior high)">kunjungan sekolah sebagai moderator (PAUD, TK, SD, SMP)</span></div><div class="stat"><b>4</b><span data-en="TPBIS activities moderated">kegiatan TPBIS sebagai moderator</span></div><div class="stat"><b>5</b><span data-en="Bunda Literacy events moderated">acara Bunda Literacy sebagai moderator</span></div></div>
+</article>
 </div></section>
 
 <section class="s" id="experience"><div class="wrap">
@@ -343,7 +335,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </ul><span class="award" data-en="Associate of the Month, April and May 2026">Associate of the Month, April dan Mei 2026</span></div>
     </li>
     <li>
-      <div class="when"><b data-en="Dec 2024 to now">Des 2024 sampai sekarang</b>PT Mandiri Edukasi Indonesia</div>
+      <div class="when"><b data-en="Dec 2024 to Jun 2025">Des 2024 sampai Jun 2025</b>PT Mandiri Edukasi Indonesia</div>
       <div><h3 data-en="Head of Human Resources (Intern)">Head of Human Resources (Magang)</h3><p class="org">Malang</p>
       <ul>
         <li data-en="Led the HR team across six months and two three-month projects, covering three HR roles in one project.">Memimpin tim HR selama enam bulan dan dua project tiga bulanan, merangkap tiga peran HR dalam satu project.</li>
@@ -368,7 +360,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="cols">
     <div>
       <h3 data-en="AWARDS AND ROLES">PENGHARGAAN DAN PERAN</h3>
-      <ul class="list">
+      <ul class="list"><li data-en="Outstanding Student (Mawapres), Library and Information Science Study Program 2023">Mahasiswa Berprestasi (Mawapres) Program Studi Ilmu Perpustakaan 2023</li>
         <li data-en="Gold medal, IICYMS 2024 (team)<small>HAYA APP: AI mix-and-match platform with SMEs for sustainable halal fashion · Aug 2024</small>">Medali emas, IICYMS 2024 (tim)<small>HAYA APP: platform mix and match AI bersama UMKM untuk halal fashion berkelanjutan · Agu 2024</small></li>
         <li data-en="Silver medal, YISF 2024<small>EDICT: entrepreneurship education through a virtual reality game in Malang · Feb to Mar 2024</small>">Medali perak, YISF 2024<small>EDICT: edukasi kewirausahaan lewat game virtual reality di Kota Malang · Feb sampai Mar 2024</small></li>
         <li data-en="1st place, national digital poster competition<small>RUM-FEST IV, Udayana University · May 2024</small>">Juara 1, lomba poster digital nasional<small>RUM-FEST IV, Universitas Udayana · Mei 2024</small></li>
@@ -404,10 +396,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="sh"><h2 data-en="Skills">Keahlian</h2></div>
   <div class="skills" style="margin-top:20px">
     <div><h3 data-en="PROGRAM AND PEOPLE">PROGRAM DAN ORANG</h3><div class="chips">
-      <span class="chip" data-en="Program management">Manajemen program</span><span class="chip" data-en="Training design">Perancangan pelatihan</span><span class="chip" data-en="Partnership and fundraising">Kemitraan dan penggalangan dana</span><span class="chip" data-en="Team leadership">Kepemimpinan tim</span><span class="chip" data-en="Community facilitation">Fasilitasi komunitas</span><span class="chip" data-en="Recruitment and assessment">Rekrutmen dan assessment</span><span class="chip" data-en="Public speaking">Public speaking</span><span class="chip" data-en="Problem solving">Pemecahan masalah</span>
+      <span class="chip" data-en="Program management">Manajemen program</span><span class="chip" data-en="Training design">Perancangan pelatihan</span><span class="chip" data-en="Team leadership">Kepemimpinan tim</span><span class="chip" data-en="Community facilitation">Fasilitasi komunitas</span><span class="chip" data-en="Recruitment and assessment">Rekrutmen dan assessment</span><span class="chip" data-en="Public speaking">Public speaking</span><span class="chip" data-en="Problem solving">Pemecahan masalah</span>
     </div></div>
     <div><h3 data-en="TOOLS">ALAT</h3><div class="chips">
-      <span class="chip">Microsoft Office</span><span class="chip">Google Sheets / Excel</span><span class="chip">HRIS</span><span class="chip">Canva</span><span class="chip">CapCut</span><span class="chip">Ibis Paint X</span>
+      <span class="chip">Microsoft Office</span><span class="chip">Google Sheets / Excel</span><span class="chip">Canva</span><span class="chip">CapCut</span>
     </div></div>
   </div>
 </div></section>
